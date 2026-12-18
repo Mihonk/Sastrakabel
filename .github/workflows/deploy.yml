@@ -13,6 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: unzip -o sastra-kabel.zip
+      - run: echo "export const API_URL = '${{ vars.API_URL }}';" > src/konfigurasi.ts
       - uses: withastro/action@v6
         with:
           package-manager: npm@latest
