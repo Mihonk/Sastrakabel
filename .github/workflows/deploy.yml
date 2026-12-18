@@ -12,8 +12,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: unzip -o sastra-kabel.zip
-      - run: echo "export const API_URL = '${{ vars.API_URL }}';" > src/konfigurasi.ts
+      - name: Buka zip
+        run: |
+          for z in *.zip; do [ -e "$z" ] && unzip -o -q "$z"; done
+          true
+      - name: Isi API_URL
+        run: echo "export const API_URL = '${{ vars.API_URL }}';" > src/konfigurasi.ts
       - uses: withastro/action@v6
         with:
           package-manager: npm@latest
